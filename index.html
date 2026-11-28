@@ -15,19 +15,20 @@
   --line:rgba(255,255,255,.14); --accent:#6e5549; --accent-h:#82655a; --glass:rgba(42,88,112,.55);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;font-weight:300;line-height:1.7}
+body{overflow-x:hidden;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;font-weight:300;line-height:1.7}
 a{color:inherit;text-decoration:none}
+img{max-width:100%}
 h1,h2,h3{font-family:'Syncopate','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.15}
-section{padding:110px 8vw}
+section{padding:110px max(8vw,calc((100% - 1300px)/2))}
 .eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h2{font-size:clamp(1.6rem,3.6vw,2.8rem);margin-bottom:28px}
+h2{font-size:clamp(1.25rem,3.6vw,2.8rem);margin-bottom:28px;overflow-wrap:break-word}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:18px 34px;border-radius:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;border:1px solid rgba(255,255,255,.12);transition:.25s;cursor:pointer}
 .btn:hover{background:var(--accent-h)}
 
 /* Hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:0;overflow:hidden;color:#f4f7f9;display:flex;flex-direction:column;justify-content:center;background:url("BedShot.jpg") center/cover no-repeat}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 150px;overflow:hidden;color:#f4f7f9;display:flex;flex-direction:column;justify-content:center;background:url("BedShot.jpg") center/cover no-repeat}
 .hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(30,30,30,.55)}
 nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;color:#f4f7f9;transition:background .3s,padding .3s}
@@ -46,16 +47,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .side a{width:26px;height:26px;opacity:.9}.side a:hover{opacity:1}
 .side svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.5}
 .hero-copy{position:relative;z-index:5;padding:0 8vw 0 14vw}
-.hero h1{font-size:clamp(2.2rem,6.6vw,5.6rem);letter-spacing:.02em;margin-bottom:34px}
-.hero p{font-size:clamp(.9rem,1.3vw,1.05rem);max-width:640px}
+.hero h1{font-size:clamp(1.15rem,5.6vw,4.8rem);letter-spacing:.02em;margin-bottom:26px;overflow-wrap:anywhere}
+.hero p{font-size:clamp(.9rem,1.3vw,1.05rem);max-width:640px;overflow-wrap:break-word}
 .bookbar{position:absolute;z-index:6;left:50%;bottom:34px;transform:translateX(-50%);padding:10px;border-radius:14px;background:rgba(15,40,58,.45);backdrop-filter:blur(12px);border:1px solid var(--line)}
-.bookbar .btn{padding:20px 64px}
+.bookbar{max-width:calc(100% - 32px)}
+.bookbar .btn{padding:20px 64px;text-align:center}
 
 /* About */
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;background:var(--bg)}
 .about p{color:var(--muted);margin-bottom:18px;max-width:560px}
 .stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
-.stats b{display:block;font-family:'Syncopate';font-weight:400;font-size:1.8rem;color:var(--text)}
+.stats b{display:block;font-family:'Syncopate';font-weight:400;font-size:clamp(1.2rem,4.5vw,1.8rem);color:var(--text)}
 .stats span{font-size:.8rem;color:var(--muted)}
 .art{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2b6a8c,#0d2a3e 70%)}
 .art svg{width:100%;height:100%}
@@ -63,7 +65,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Rooms / Offers */
 .alt{background:var(--bg2)}
 .head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:26px;margin-top:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s}
 .card:hover{transform:translateY(-6px)}
 .card .img{height:210px}
@@ -83,7 +85,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gal div:nth-child(3){background:linear-gradient(135deg,#1f5373,#0b1d2b)}
 
 /* Amenities */
-.am{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:20px}
+.am{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:20px}
 .am div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px}
 .am svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
 .am h3{font-size:.85rem;letter-spacing:.06em;margin-bottom:8px}
@@ -92,16 +94,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* CTA + footer */
 .cta{text-align:center;background:linear-gradient(180deg,#14425d,#0b1d2b);color:#f4f7f9}
 .cta p{max-width:520px;margin:0 auto 34px;opacity:.85}
-footer{background:#08141e;color:#a9bccb;padding:60px 8vw 30px;font-size:.9rem;text-align:center}
+footer{background:#08141e;color:#a9bccb;padding:60px max(8vw,calc((100% - 1300px)/2)) 30px;font-size:.9rem;text-align:center}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px;justify-items:center;text-align:center}
 footer h4{color:#f4f7f9;font-family:'Syncopate';font-weight:400;font-size:.8rem;letter-spacing:.12em;margin-bottom:14px;text-transform:uppercase}
-footer li{list-style:none;padding:0 0 6px}footer ul{padding:0}
+footer li{list-style:none;padding:0 0 6px;overflow-wrap:anywhere}footer ul{padding:0}
 .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.78rem}
 
+@media(max-width:1100px){nav ul{gap:24px}}
 @media(max-width:900px){
-  nav ul{display:none}.about{grid-template-columns:1fr}.side{display:none}
+  .about{grid-template-columns:1fr;gap:44px}
+  .side{position:static;transform:none;flex-direction:row;order:3;margin:28px 7vw 0;gap:26px;align-items:center}
+  .side a{width:30px;height:30px}
   .hero-copy{padding:0 7vw}.gal{grid-template-columns:repeat(2,1fr)}section{padding:80px 7vw}
+  .art{aspect-ratio:4/3;max-height:420px}
 }
+@media(max-width:700px){
+  nav ul{display:none}nav{padding:16px 5vw}nav.scrolled{padding:10px 5vw}.logo-img{height:40px}
+  .call{padding:11px 16px;font-size:.72rem;letter-spacing:.1em}
+  .hero{padding:100px 0 130px}
+  .bookbar{bottom:max(20px,env(safe-area-inset-bottom));width:calc(100% - 32px);padding:8px}
+  .bookbar .btn{display:block;padding:16px 14px;font-size:.72rem;letter-spacing:.1em;line-height:1.5}
+  .stats{gap:26px}.fg{gap:30px}
+}
+@media(max-height:500px){.hero{min-height:auto;padding:90px 0 110px}}
 </style>
 </head>
 <body>
@@ -118,21 +133,6 @@ footer li{list-style:none;padding:0 0 6px}footer ul{padding:0}
 </nav>
 
 <header class="hero" id="top">
-
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a73"/><stop offset=".6" stop-color="#2f7ba3"/><stop offset="1" stop-color="#7fb2cc"/></linearGradient>
-      <linearGradient id="snow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f7fa"/><stop offset="1" stop-color="#8fb0c6"/></linearGradient>
-      <filter id="bl"><feGaussianBlur stdDeviation="14"/></filter>
-    </defs>
-    <rect width="1200" height="700" fill="url(#sky)"/>
-    <g fill="#fff" opacity=".35" filter="url(#bl)"><ellipse cx="300" cy="120" rx="120" ry="30"/><ellipse cx="620" cy="90" rx="90" ry="22"/></g>
-    <polygon points="560,700 700,260 790,170 880,250 1010,330 1200,400 1200,700" fill="#12384f"/>
-    <polygon points="620,700 760,300 790,170 850,260 940,360 1060,430 1200,470 1200,700" fill="url(#snow)" opacity=".92"/>
-    <polygon points="790,170 760,300 800,280 830,330 850,260" fill="#0f2f45" opacity=".7"/>
-    <polygon points="700,260 640,420 700,380 740,470 760,300" fill="#0f2f45" opacity=".55"/>
-    <polygon points="900,420 1000,520 1200,500 1200,700 880,700" fill="#d9e8f1" opacity=".9"/>
-    <g filter="url(#bl)" fill="#0b3550" opacity=".85"><rect x="-40" y="300" width="460" height="420"/></g>
-  </svg>
 
   <div class="side">
     <a href="https://instagram.com/theplum.accommodation" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
@@ -153,7 +153,7 @@ footer li{list-style:none;padding:0 0 6px}footer ul{padding:0}
     <h2>Crafted for the modern traveler</h2>
     <p>Louis Trichardt, also known as Makhado, sits at the foot of the Soutpansberg mountain in Limpopo, right on the N1 and surrounded by orchards of litchis, bananas, mangoes and nuts.</p>
     <p>The Plum is a serene getaway nestled in the heart of nature, offering a perfect blend of comfort and utility. Our accommodations are designed to provide you with a relaxing experience, whether you're here for a family vacation or a work trip.</p>
-    <div class="stats"><div><b>2</b><span> Heat &amp; Eat rooms</span></div><div><b>3</b><span>self-catering apartments</span></div><div><b>Prime Area</b><span></div></div>
+    <div class="stats"><div><b>2</b><span> Heat &amp; Eat rooms</span></div><div><b>3</b><span>self-catering apartments</span></div><div><b>Prime Area</b></div></div>
   </div>
   <div class="art"><img src="PlumOutside - Copy.png" alt="The Plum apartments" style="width:100%;height:100%;object-fit:cover"></div>
 </section>
