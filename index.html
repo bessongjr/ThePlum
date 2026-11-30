@@ -28,7 +28,23 @@ h2{font-size:clamp(1.25rem,3.6vw,2.8rem);margin-bottom:28px;overflow-wrap:break-
 .btn:hover{background:var(--accent-h)}
 
 /* Hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 150px;overflow:hidden;color:#f4f7f9;display:flex;flex-direction:column;justify-content:center;background:url("BedShot.jpg") center/cover no-repeat}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 150px;overflow:hidden;color:#f4f7f9;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.slides{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease-in-out}
+.slide.active{opacity:1}
+.dots{position:absolute;z-index:6;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:12px}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:transparent;padding:0;cursor:pointer;transition:.25s}
+.dots button.active{background:#fff}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(8,20,30,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:20px}
+.modal.show{display:flex}
+.modal-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;background:transparent;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;border-radius:50%;transition:.2s}
+.modal-close:hover{color:#fff;background:rgba(255,255,255,.1)}
+.modal-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 34px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal-box h3{font-size:1rem;margin-bottom:14px}
+.modal-box p{color:var(--muted);font-size:.92rem;margin-bottom:26px}
+.spinner{width:34px;height:34px;margin:0 auto 20px;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-box .btn{padding:14px 26px}
 .hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(30,30,30,.55)}
 nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;color:#f4f7f9;transition:background .3s,padding .3s}
@@ -114,6 +130,7 @@ footer li{list-style:none;padding:0 0 6px;overflow-wrap:anywhere}footer ul{paddi
   .call{padding:11px 16px;font-size:.72rem;letter-spacing:.1em}
   .hero{padding:100px 0 130px}
   .hero-copy{padding:0 5vw}.side{margin:26px 5vw 0}
+  .dots{bottom:130px}
   .bookbar{bottom:max(20px,env(safe-area-inset-bottom));width:calc(100% - 32px);padding:8px}
   .bookbar .btn{display:block;padding:16px 14px;font-size:.72rem;letter-spacing:.1em;line-height:1.5}
   .stats{gap:26px}.fg{gap:30px}
@@ -136,7 +153,19 @@ footer li{list-style:none;padding:0 0 6px;overflow-wrap:anywhere}footer ul{paddi
 
 <header class="hero" id="top">
 
+  <div class="slides" aria-hidden="true">
+    <div class="slide active" style="background-image:url('BedShot.jpg')"></div>
+    <div class="slide" style="background-image:url('PlumOutside - Copy.png')"></div>
+    <div class="slide" style="background-image:url(TheLounge.png)"></div>
+  </div>
+  <div class="dots" role="tablist" aria-label="Hero images">
+    <button class="active" aria-label="Image 1"></button>
+    <button aria-label="Image 2"></button>
+    <button aria-label="Image 3"></button>
+  </div>
+
   <div class="side">
+    <a href="https://facebook.com/theplum.accommodation" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14C11.5 4.5 10 6 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.7c0-.5.2-.7.5-.7z"/></svg></a>
     <a href="https://instagram.com/theplum.accommodation" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
     <a href="https://wa.me/27631504926" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.5-4.5A9 9 0 1 1 8 20z"/><path d="M9 8c0 4 3 7 7 7l1-2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4L12.4 10l-1-2z"/></svg></a>
   </div>
@@ -146,8 +175,18 @@ footer li{list-style:none;padding:0 0 6px;overflow-wrap:anywhere}footer ul{paddi
     <p>Stay Connected. Stay Comfortable.</p>
   </div>
 
-  <div class="bookbar"><a href="https://book.nightsbridge.com/39324" class="btn">View Rooms and Check Availability</a></div>
+  <div class="bookbar"><a href="https://book.nightsbridge.com/39324" class="btn" id="bookBtn">View Rooms and Check Availability</a></div>
 </header>
+
+<div class="modal" id="redirectModal" role="dialog" aria-modal="true" aria-labelledby="redirectTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="spinner"></div>
+    <h3 id="redirectTitle">Redirecting</h3>
+    <p>You are being redirected to our booking engine to view rooms and check availability.</p>
+    <a href="https://book.nightsbridge.com/39324" class="btn" id="redirectNow">Continue now</a>
+  </div>
+</div>
 
 <section class="about" id="about">
   <div>
@@ -185,6 +224,33 @@ footer li{list-style:none;padding:0 0 6px;overflow-wrap:anywhere}footer ul{paddi
 </footer>
 <script>
 (function(){var n=document.querySelector('nav');function f(){n.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',f,{passive:true});f();})();
+
+/* Hero carousel */
+(function(){
+  var slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dots button'),i=0,t;
+  function show(n){
+    slides[i].classList.remove('active');dots[i].classList.remove('active');
+    i=(n+slides.length)%slides.length;
+    slides[i].classList.add('active');dots[i].classList.add('active');
+  }
+  function start(){clearInterval(t);t=setInterval(function(){show(i+1)},5000)}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);start()})});
+  start();
+})();
+
+/* Booking redirect message */
+(function(){
+  var btn=document.getElementById('bookBtn'),modal=document.getElementById('redirectModal'),url=btn.href,timer;
+  function close(){modal.classList.remove('show');clearTimeout(timer)}
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    modal.classList.add('show');
+    timer=setTimeout(function(){window.location.href=url},2500);
+  });
+  document.getElementById('modalClose').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
 </script>
 </body>
 </html>
